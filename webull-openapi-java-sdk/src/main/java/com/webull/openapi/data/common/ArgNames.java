@@ -87,6 +87,8 @@ public final class ArgNames {
     // Time range
     public static final String START_TIME = "start_time";
     public static final String END_TIME = "end_time";
+    // Price adjustment
+    public static final String ADJUST_TYPE = "adjust_type";
 
     // NOII related
     public static final String IMBALANCE_ACTION_TYPE = "imbalance_action_type";
