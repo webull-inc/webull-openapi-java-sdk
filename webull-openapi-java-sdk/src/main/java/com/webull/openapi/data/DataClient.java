@@ -125,6 +125,11 @@ public class DataClient implements IDataClient {
 
     @Override
     public BatchBarResponse getBatchBars(List<String> symbols, String category, String timespan, int count, Boolean realTimeRequired, List<String> tradingSessions, Long startTime, Long endTime) {
+        return getBatchBars(symbols, category, timespan, count, realTimeRequired, tradingSessions, startTime, endTime, null);
+    }
+
+    @Override
+    public BatchBarResponse getBatchBars(List<String> symbols, String category, String timespan, int count, Boolean realTimeRequired, List<String> tradingSessions, Long startTime, Long endTime, String adjustType) {
         Assert.notEmpty(ArgNames.SYMBOLS, symbols);
         Assert.notBlank(ArgNames.CATEGORY, category);
         Assert.notBlank(ArgNames.TIMESPAN, timespan);
@@ -145,6 +150,9 @@ public class DataClient implements IDataClient {
         }
         if(Objects.nonNull(endTime)){
             params.put(ArgNames.END_TIME, endTime);
+        }
+        if(StringUtils.isNotEmpty(adjustType)){
+            params.put(ArgNames.ADJUST_TYPE, adjustType);
         }
         request.setBody(params);
         addCustomHeaders(request);

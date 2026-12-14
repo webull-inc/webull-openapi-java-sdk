@@ -92,6 +92,22 @@ public interface IDataClient {
     BatchBarResponse getBatchBars(List<String> symbols, String category, String timespan, int count, Boolean realTimeRequired, List<String> tradingSessions, Long startTime, Long endTime);
 
     /**
+     * Get batch bars for multiple symbols with time range filter and price adjustment type.
+     *
+     * @param symbols          List of security symbols
+     * @param category         Security type
+     * @param timespan         Timespan
+     * @param count            Number of bars
+     * @param realTimeRequired Whether real-time data is required
+     * @param tradingSessions  Trading sessions
+     * @param startTime        Start time in milliseconds timestamp (optional)
+     * @param endTime          End time in milliseconds timestamp (optional)
+     * @param adjustType       Price adjustment type (optional): NO_ADJ (no adjustment), PRE_ADJ (forward adjustment), AFTER_ADJ (backward adjustment)
+     * @return Batch bar response
+     */
+    BatchBarResponse getBatchBars(List<String> symbols, String category, String timespan, int count, Boolean realTimeRequired, List<String> tradingSessions, Long startTime, Long endTime, String adjustType);
+
+    /**
      * Only for Webull JP
      */
     List<EodBars> getEodBars(Set<String> instrumentIds, String date, Integer count);

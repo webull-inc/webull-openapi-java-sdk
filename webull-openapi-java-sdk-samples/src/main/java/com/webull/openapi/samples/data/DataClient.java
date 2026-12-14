@@ -96,6 +96,10 @@ public class DataClient {
         BatchBarResponse batchBars = dataClient.getBatchBars(new ArrayList<>(symbols), Category.US_STOCK.name(), Timespan.M1.name(), 10, true, tradingSessions);
         logger.info("Batch bars: {}", batchBars);
 
+        // get batch bars with price adjustment: NO_ADJ, PRE_ADJ or AFTER_ADJ
+        BatchBarResponse adjustedBars = dataClient.getBatchBars(new ArrayList<>(symbols), Category.US_STOCK.name(), Timespan.D.name(), 10, true, tradingSessions, null, null, "AFTER_ADJ");
+        logger.info("Batch bars with adjust type: {}", adjustedBars);
+
         // get snapshots
         List<Snapshot> snapshots = dataClient.getSnapshots(symbols, Category.US_STOCK.name(), true, false);
         logger.info("Snapshots: {}", snapshots);
