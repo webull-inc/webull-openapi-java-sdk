@@ -18,6 +18,9 @@ package com.webull.openapi.core.utils;
 import com.webull.openapi.core.exception.ClientException;
 import com.webull.openapi.core.exception.ErrorCode;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoUnit;
 import java.util.Collection;
 import java.util.List;
 
@@ -94,6 +97,38 @@ public final class Assert {
         }
         if (val < min || val > max) {
             throw new ClientException(ErrorCode.INVALID_PARAMETER, name + " not in range");
+        }
+    }
+
+    // AI-Assisted
+    /**
+     * Validate an optional yyyy-MM-dd date range. Blank values are treated as not provided.
+     * The order is checked only when both dates are provided; the span is checked only when maxDays > 0.
+     */
+    public static void dateRange(String startName, String start, String endName, String end, int maxDays) {
+        LocalDate s = parseDate(startName, start);
+        LocalDate e = parseDate(endName, end);
+        if (s == null || e == null) {
+            return;
+        }
+        if (s.isAfter(e)) {
+            throw new ClientException(ErrorCode.INVALID_PARAMETER,
+                    startName + " must not be later than " + endName);
+        }
+        if (maxDays > 0 && ChronoUnit.DAYS.between(s, e) > maxDays) {
+            throw new ClientException(ErrorCode.INVALID_PARAMETER,
+                    "date range between " + startName + " and " + endName + " must not exceed " + maxDays + " days");
+        }
+    }
+
+    private static LocalDate parseDate(String name, String value) {
+        if (StringUtils.isBlank(value)) {
+            return null;
+        }
+        try {
+            return LocalDate.parse(value.trim());
+        } catch (DateTimeParseException ex) {
+            throw new ClientException(ErrorCode.INVALID_PARAMETER, name + " must be in yyyy-MM-dd format");
         }
     }
 }

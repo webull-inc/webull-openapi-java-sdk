@@ -55,4 +55,6 @@ public enum ExchangeCode {
 
     /** Hong Kong Warrant Exchange */
     HKW,
+    /** Singapore Exchange */
+    SGX,
 }
