@@ -25,4 +25,7 @@ public enum Currency {
 
     /** US Dollar */
     USD,
+
+    /** Singapore Dollar */
+    SGD,
 }

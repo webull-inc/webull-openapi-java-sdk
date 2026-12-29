@@ -34,5 +34,10 @@ public enum Markets {
     /**
      * JP market
      */
-    JP
+    JP,
+
+    /**
+     * SG market (SGX)
+     */
+    SG
 }

@@ -65,4 +65,9 @@ public enum Category {
      * HK Futures
      */
     HK_FUTURES,
+
+    /**
+     * Singapore stocks and ETFs listed on SGX
+     */
+    SG_STOCK,
 }

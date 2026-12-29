@@ -805,9 +805,9 @@ public interface IDataClient {
 
     // ==================== Fundamentals Extension APIs (Institutions / Insiders / Economic Calendar) ====================
     /**
-     * Search US institutional investors by name or SEC CIK number.
+     * Searches institutional investors by institution name or notable person name, with cursor pagination support.
      *
-     * @param keyword       search keyword (institution name or CIK), required
+     * @param keyword       search keyword. Supports institution name or notable person name, required
      * @param paginationKey pagination cursor from previous response, null for the first request
      * @return paginated result containing institution list and next pagination key
      */

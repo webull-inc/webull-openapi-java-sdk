@@ -36,6 +36,7 @@ import java.util.*;
 
 public class DataClient implements IDataClient {
 
+    private static final int ECONOMIC_CALENDAR_MAX_DAYS = 365;
     private static final String NOT_SUPPORT_MSG = "Http client not support for this method, please use default grpc client.";
 
     private final HttpApiClient apiClient;
@@ -1614,6 +1615,9 @@ public class DataClient implements IDataClient {
     @Override
     public List<UnusualActivity> getStockUnusualActivities(String symbol, String category, Integer count,
                                                            String alertTypes, Boolean extendedHoursRequired) {
+        if (Objects.nonNull(count)) {
+            Assert.inRange(ArgNames.COUNT, count, 1, 30);
+        }
         HttpRequest request = new HttpRequest("/market-data/screeners/unusual-activities/list", Versions.V3, HttpMethod.GET);
         Map<String, Object> params = new HashMap<>();
         params.put(ArgNames.CATEGORY, resolveCategory(category));
@@ -1831,6 +1835,7 @@ public class DataClient implements IDataClient {
     @Override
     public EconomicCalendarResult getEconomicCalendars(String region, String startDate, String endDate,
                                                        String paginationKey) {
+        Assert.dateRange(ArgNames.START_DATE, startDate, ArgNames.END_DATE, endDate, ECONOMIC_CALENDAR_MAX_DAYS);
         HttpRequest request = new HttpRequest("/market-data/fundamentals/economic-calendars/list", Versions.V3, HttpMethod.GET);
         Map<String, Object> params = new HashMap<>();
         params.put(ArgNames.REGION, StringUtils.isBlank(region) ? ArgNames.DEFAULT_REGION : region);
@@ -1854,6 +1859,7 @@ public class DataClient implements IDataClient {
     @Override
     public NewsSearchResult getNews(String keyword, String startDate, String endDate, String paginationKey) {
         Assert.notBlank(ArgNames.KEYWORD, keyword);
+        Assert.dateRange(ArgNames.START_DATE, startDate, ArgNames.END_DATE, endDate, 0);
         HttpRequest request = new HttpRequest("/market-data/news/search/list", Versions.V3, HttpMethod.GET);
         Map<String, Object> params = new HashMap<>();
         params.put(ArgNames.KEYWORD, keyword);
